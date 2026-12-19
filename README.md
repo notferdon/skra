@@ -4,7 +4,7 @@ Contract · Commands · Build · Limits · Verification
 
 Skra is a single-node Go write-ahead-log execution core with a pure-Go count-window executor and a token-chunk executor (optional CPU `llama.cpp` via `-tags native`). The append-only WAL (`SKRA` v2) is the durable truth; executor state is rebuildable cache.
 
-This repository is the runtime source only: the Go module, [`FORMAT.md`](FORMAT.md) and `MANIFEST.sha256`. It contains no tests; the verification suite and its evidence are kept privately and are not part of this repository (see [Verification and evidence](#verification-and-evidence)).
+This repository contains the runtime source, documentation, build checks and license. It ships no tests; the verification suite and its evidence remain private (see [Verification and evidence](#verification-and-evidence)).
 
 On-disk formats: `SKRA` v1/v2, `SKRM` v1, `SKCF` v1, `SKCK`/`SKLL` v2 ([`FORMAT.md`](FORMAT.md)); recovery policy and source locations are in [`RECOVERY.md`](RECOVERY.md) and [`IMPLEMENTATION.md`](IMPLEMENTATION.md). No Go API or CLI compatibility policy has been decided.
 
@@ -113,14 +113,14 @@ The first command prints `events_accepted=2 outputs_committed=1 epoch=1`. `read`
 
 ## Verification and evidence
 
-This repository ships no tests, and nothing here lets a reader reproduce the verification. The suite (unit and contract tests, `-race`, process-death and simulated-power-loss sweeps, independent Python spec checks) and its evidence are kept privately.
+The private verification suite (unit and contract tests, `-race`, process-death and simulated-power-loss sweeps, independent Python spec checks) and its evidence cannot be reproduced from this repository alone.
 
-- The full private suite passed on the exact bytes of this tree, on Go 1.22.12 and Go 1.23: unit and contract tests, `-race`, independent Python spec checks, and a 5,396-case process-death and simulated-power-loss run with zero failures (a deterministic disk model, not real hardware). Native runs and the physical power cut were done on earlier builds; see the limits above.
-- `MANIFEST.sha256` lists every file in this repository; check it with `sha256sum -c MANIFEST.sha256`.
+- The full private suite passed on the exact tagged v0.1.0 tree, on Go 1.22.12 and Go 1.23: unit and contract tests, `-race`, independent Python spec checks, and a 5,396-case process-death and simulated-power-loss run with zero failures (a deterministic disk model, not real hardware). Native runs and the physical power cut were done on earlier builds; see the limits above.
+- `MANIFEST.sha256` lists every tracked file except itself; check it with `sha256sum -c MANIFEST.sha256`.
 
 ## Status and versioning
 
-This is v0.1.0, a pre-1.0 release. The Go API (import path `github.com/notferdon/skra`) and the CLIs are pre-1.0 and subject to change in any release, including incompatible changes; no compatibility promise is made yet. The on-disk formats are specified in [`FORMAT.md`](FORMAT.md), and a format change would be stated in [`RELEASE-NOTES.md`](RELEASE-NOTES.md).
+v0.1.0 is a pre-1.0 release. The Go API (import path `github.com/notferdon/skra`) and the CLIs are pre-1.0 and subject to change in any release, including incompatible changes; no compatibility promise is made yet. The on-disk formats are specified in [`FORMAT.md`](FORMAT.md), and a format change would be stated in [`RELEASE-NOTES.md`](RELEASE-NOTES.md).
 
 ## License
 

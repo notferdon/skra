@@ -25,12 +25,12 @@ go build ./... && go vet ./...
 
 ## Evidence (private; not reproducible from this repository)
 
-This repository contains the runtime only, with no tests. The verification suite and its logs are kept privately.
+This repository contains runtime source, documentation, build checks and license, but no tests. The verification suite and its logs remain private.
 
-- The full private suite passed on the exact bytes of this tree, on Go 1.22.12 and Go 1.23: tests, `-race`, independent Python spec checks and a 5,396-case process-death and simulated-power-loss run with zero failures. It is a deterministic disk model and process death, not real hardware power loss.
+- The full private suite passed on the exact tagged v0.1.0 tree, on Go 1.22.12 and Go 1.23: tests, `-race`, independent Python spec checks and a 5,396-case process-death and simulated-power-loss run with zero failures. It is a deterministic disk model and process death, not real hardware power loss.
 - One bounded exploratory physical power cut passed on one Windows 10 / WSL2 system with the window executor, on an earlier build. Its summary is private. It is not a general durability claim.
 - Native: build, vet and the real-model suites passed on one CPU host against `llama.cpp` commit `efa8709c5421c9c9303aeab8e3a30efa5534c118`, on two model files, and the native shim was run under AddressSanitizer and UndefinedBehaviorSanitizer with no reports. These were run on earlier builds; the native code has not changed since, apart from one diagnostic string in the non-native stub.
-- The GitHub Actions workflow checks the manifest, builds and vets with Go 1.22 and 1.23. It runs no tests, and it has **not yet been executed on GitHub**.
+- GitHub Actions passed manifest verification, pure-Go build and vet with Go 1.22 and 1.23 for v0.1.0 ([run 50495215482](https://github.com/notferdon/skra/actions/runs/50495215482)). CI runs no tests.
 
 ## Known limits
 
